@@ -21,7 +21,10 @@ import {
   ChevronLeft as ChevronLeftIcon,
   Dashboard as DashboardIcon,
   ShoppingCart as ProductsIcon,
+  AccountTree as SubcategoriesIcon,
+  LocalGroceryStore as GroceryIcon,
   Category as CategoriesIcon,
+  Storefront as BrandsIcon,
   People as UsersIcon,
   ShoppingBasket as OrdersIcon,
   Logout as LogoutIcon,
@@ -40,7 +43,10 @@ export default function AdminLayout() {
   const menuItems = [
     { text: 'Dashboard', icon: <DashboardIcon />, path: '/' },
     { text: 'Products', icon: <ProductsIcon />, path: '/products' },
+    { text: 'Grocery', icon: <GroceryIcon />, path: '/products?category=grocery' },
     { text: 'Categories', icon: <CategoriesIcon />, path: '/categories' },
+    { text: 'Subcategories', icon: <SubcategoriesIcon />, path: '/subcategories' },
+    { text: 'Brands', icon: <BrandsIcon />, path: '/brands' },
     { text: 'Orders', icon: <OrdersIcon />, path: '/orders' },
     { text: 'Users', icon: <UsersIcon />, path: '/users' },
   ];
@@ -128,18 +134,25 @@ export default function AdminLayout() {
         <Toolbar />
         <Divider />
         <List>
-          {menuItems.map((item) => (
-            <ListItem
-              button
-              key={item.text}
-              component={Link}
-              to={item.path}
-              selected={location.pathname === item.path}
-            >
-              <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.text} />
-            </ListItem>
-          ))}
+          {menuItems.map((item) => {
+            // Handle special case for grocery filter
+            const isSelected = item.path.includes('?category=grocery') 
+              ? location.pathname === '/products' && location.search.includes('category=grocery')
+              : location.pathname === item.path && !location.search.includes('category=grocery')
+            
+            return (
+              <ListItem
+                button
+                key={item.text}
+                component={Link}
+                to={item.path}
+                selected={isSelected}
+              >
+                <ListItemIcon>{item.icon}</ListItemIcon>
+                <ListItemText primary={item.text} />
+              </ListItem>
+            )
+          })}
         </List>
       </Drawer>
       <Box

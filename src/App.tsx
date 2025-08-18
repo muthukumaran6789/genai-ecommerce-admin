@@ -3,6 +3,8 @@ import AdminLayout from './layouts/AdminLayout'
 import Dashboard from './pages/Dashboard'
 import Products from './pages/Products'
 import Categories from './pages/Categories'
+import Subcategories from './pages/Subcategories'
+import Brands from './pages/Brands'
 import Orders from './pages/Orders'
 import Users from './pages/Users'
 import Login from './pages/Login'
@@ -26,6 +28,8 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/products" element={<Products />} />
         <Route path="/categories" element={<Categories />} />
+        <Route path="/subcategories" element={<Subcategories />} />
+        <Route path="/brands" element={<Brands />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/users" element={<Users />} />
       </Route>

@@ -1,16 +1,71 @@
 export interface Product {
-  _id: string;
+  id: string;
   name: string;
   description: string;
+  brand: Brand | string;
   price: number;
+  unit: string;
   stock: number;
-  categoryId?: Category | string; // Can be populated object or just ID string
+  category: string;
+  subcategory: string;
+  tags: string[];
+  attributes: Record<string, string>;
+  nutrition: Nutrition;
+  dietaryLabels: string[];
+  promotion: Promotion;
+  seasonalTags: string[];
+  imageUrl?: string;
+  isActive: boolean;
+}
+
+// API payload structure that matches the backend expectation
+export interface ProductApiPayload {
+  name: string;
+  description: string;
+  brand: string; // brand ID
+  price: number;
+  unit: string;
+  stock: number;
+  categoryId: string; // category ID
+  subcategoryId: string; // subcategory ID
+  tags: string[];
+  attributes: Record<string, string>;
+  nutrition: Nutrition;
+  dietaryLabels: string[];
+  promotion: Promotion;
+  seasonalTags: string[];
+  imageUrl?: string;
+}
+
+export interface Brand {
+  id: string;
+  name: string;
+  description?: string;
+  website?: string;
+}
+
+export interface Nutrition {
+  calories: number;
+  sugar: number;
+}
+
+export interface Promotion {
+  isOnDiscount: boolean;
+  discountPercent: number;
+  validTill: string;
 }
 
 export interface Category {
   _id: string;
   name: string;
   description: string;
+}
+
+export interface Subcategory {
+  _id: string;
+  name: string;
+  description: string;
+  category: Category | string; // Can be populated object or just ID string
 }
 
 export interface Order {
