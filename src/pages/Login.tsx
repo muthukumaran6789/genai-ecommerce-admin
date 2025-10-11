@@ -11,6 +11,7 @@ import {
   Alert,
 } from '@mui/material';
 import { setCredentials } from '../store/slices/authSlice';
+import { API_BASE } from '../config/api';
 
 interface LoginFormData {
   email: string;
@@ -39,7 +40,7 @@ export default function Login() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:3000/users/login', {
+  const response = await fetch(`${API_BASE}/users/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -21,6 +21,7 @@ import {
   SelectChangeEvent,
 } from '@mui/material'
 import { Product, Brand, Category, Subcategory, ProductApiPayload } from '../types'
+import { API_BASE } from '../config/api'
 
 interface ProductFormProps {
   open: boolean;
@@ -112,7 +113,7 @@ export default function ProductForm({ open, onClose, onSubmit, initialData, mode
         console.log('ProductForm - Fetching brands...')
         const controller = new AbortController()
         
-        const res = await fetch('http://localhost:3000/brands', {
+  const res = await fetch(`${API_BASE}/brands`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -188,7 +189,7 @@ export default function ProductForm({ open, onClose, onSubmit, initialData, mode
         console.log('ProductForm - Fetching categories and subcategories...')
         
         // Fetch categories
-        const categoriesRes = await fetch('http://localhost:3000/categories', {
+  const categoriesRes = await fetch(`${API_BASE}/categories`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -203,7 +204,7 @@ export default function ProductForm({ open, onClose, onSubmit, initialData, mode
         }
         
         // Fetch subcategories
-        const subcategoriesRes = await fetch('http://localhost:3000/subcategories', {
+  const subcategoriesRes = await fetch(`${API_BASE}/subcategories`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

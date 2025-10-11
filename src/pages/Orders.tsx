@@ -24,6 +24,7 @@ import {
 } from '@mui/material'
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { Order } from '../types'
+import { API_BASE } from '../config/api'
 
 export default function Orders() {
   const [orders, setOrders] = useState<Order[]>([])
@@ -41,7 +42,7 @@ export default function Orders() {
     const loadOrders = async () => {
       try {
         setLoading(true)
-        const res = await fetch('http://localhost:3000/orders', {
+  const res = await fetch(`${API_BASE}/orders`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -117,7 +118,7 @@ export default function Orders() {
     setUpdating((u) => ({ ...u, [orderId]: true }))
     setOrders((o) => o.map((ord) => (ord._id === orderId ? { ...ord, status: nextStatus as any } : ord)))
     try {
-      const res = await fetch(`http://localhost:3000/orders/${orderId}/status`, {
+  const res = await fetch(`${API_BASE}/orders/${orderId}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

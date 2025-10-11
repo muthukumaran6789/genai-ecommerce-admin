@@ -13,6 +13,7 @@ import {
   MenuItem,
 } from '@mui/material'
 import { Subcategory, Category } from '../types'
+import { API_BASE } from '../config/api'
 
 interface SubcategoryFormProps {
   open: boolean;
@@ -55,7 +56,7 @@ export default function SubcategoryForm({ open, onClose, onSubmit, initialData, 
     const fetchCategories = async () => {
       try {
         const controller = new AbortController()
-        const res = await fetch('http://localhost:3000/categories', {
+  const res = await fetch(`${API_BASE}/categories`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

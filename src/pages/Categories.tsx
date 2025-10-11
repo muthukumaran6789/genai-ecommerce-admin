@@ -15,6 +15,7 @@ import {
 } from '@mui/material'
 import { Edit as EditIcon, Delete as DeleteIcon } from '@mui/icons-material'
 import CategoryForm from '../components/CategoryForm'
+import { API_BASE } from '../config/api'
 
 export interface Category {
   _id: string
@@ -50,7 +51,7 @@ export default function Categories() {
     if (!window.confirm('Are you sure you want to delete this category?')) return
 
     try {
-      const res = await fetch(`http://localhost:3000/categories/${id}`, {
+  const res = await fetch(`${API_BASE}/categories/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -70,7 +71,7 @@ export default function Categories() {
   const handleSubmit = async (categoryData: Omit<Category, '_id'>) => {
     try {
       if (formMode === 'add') {
-        const res = await fetch('http://localhost:3000/categories', {
+  const res = await fetch(`${API_BASE}/categories`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -85,7 +86,7 @@ export default function Categories() {
         setCategories([...categories, data])
         showSnackbar('Category added successfully', 'success')
       } else if (editCategory?._id) {
-        const res = await fetch(`http://localhost:3000/categories/${editCategory._id}`, {
+  const res = await fetch(`${API_BASE}/categories/${editCategory._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -114,7 +115,7 @@ export default function Categories() {
     const loadCategories = async () => {
       try {
         setLoading(true)
-        const res = await fetch('http://localhost:3000/categories', {
+  const res = await fetch(`${API_BASE}/categories`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

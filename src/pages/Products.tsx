@@ -24,6 +24,7 @@ import {
 import { Edit as EditIcon, Delete as DeleteIcon, Clear as ClearIcon } from '@mui/icons-material'
 import ProductForm from '../components/ProductForm'
 import { Product, ProductApiPayload } from '../types'
+import { API_BASE } from '../config/api'
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -47,7 +48,7 @@ export default function Products() {
     
     const loadProductsWithAbort = async () => {
       try {
-        let url = `http://localhost:3000/products?page=${currentPage}&limit=${pageSize}`
+        let url = `${API_BASE}/products?page=${currentPage}&limit=${pageSize}`
         
         // Add category filter if present
         if (categoryFilter) {
@@ -94,7 +95,7 @@ export default function Products() {
 
   const loadProducts = async () => {
     try {
-      let url = `http://localhost:3000/products?page=${currentPage}&limit=${pageSize}`
+      let url = `${API_BASE}/products?page=${currentPage}&limit=${pageSize}`
       
       // Add category filter if present
       if (categoryFilter) {
@@ -148,7 +149,7 @@ export default function Products() {
     if (!window.confirm('Are you sure you want to delete this product?')) return
 
     try {
-      const res = await fetch(`http://localhost:3000/products/${id}`, {
+  const res = await fetch(`${API_BASE}/products/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -181,7 +182,7 @@ export default function Products() {
         const requestBody = JSON.stringify(productData)
         console.log('Products page - Request body:', requestBody)
         
-        const res = await fetch('http://localhost:3000/products', {
+  const res = await fetch(`${API_BASE}/products`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -196,7 +197,7 @@ export default function Products() {
         await loadProducts()
         showSnackbar('Product added successfully', 'success')
       } else if (editProduct?.id) {
-        const res = await fetch(`http://localhost:3000/products/${editProduct.id}`, {
+  const res = await fetch(`${API_BASE}/products/${editProduct.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',

@@ -16,6 +16,7 @@ import {
 import { Edit as EditIcon, Delete as DeleteIcon } from '@mui/icons-material'
 import SubcategoryForm from '../components/SubcategoryForm'
 import { Subcategory } from '../types'
+import { API_BASE } from '../config/api'
 
 export default function Subcategories() {
   const [subcategories, setSubcategories] = useState<Subcategory[]>([])
@@ -45,7 +46,7 @@ export default function Subcategories() {
     if (!window.confirm('Are you sure you want to delete this subcategory?')) return
 
     try {
-      const res = await fetch(`http://localhost:3000/subcategories/${id}`, {
+  const res = await fetch(`${API_BASE}/subcategories/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -65,7 +66,7 @@ export default function Subcategories() {
   const handleSubmit = async (subcategoryData: Omit<Subcategory, '_id'>) => {
     try {
       if (formMode === 'add') {
-        const res = await fetch('http://localhost:3000/subcategories', {
+        const res = await fetch(`${API_BASE}/subcategories`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -80,7 +81,7 @@ export default function Subcategories() {
         setSubcategories([...subcategories, newSubcategory])
         showSnackbar('Subcategory added successfully', 'success')
       } else if (editSubcategory?._id) {
-        const res = await fetch(`http://localhost:3000/subcategories/${editSubcategory._id}`, {
+        const res = await fetch(`${API_BASE}/subcategories/${editSubcategory._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -111,7 +112,7 @@ export default function Subcategories() {
     const loadSubcategories = async () => {
       try {
         const controller = new AbortController()
-        const res = await fetch('http://localhost:3000/subcategories', {
+        const res = await fetch(`${API_BASE}/subcategories`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

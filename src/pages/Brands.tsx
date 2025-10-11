@@ -17,6 +17,7 @@ import {
 import { Edit as EditIcon, Delete as DeleteIcon, OpenInNew as OpenInNewIcon } from '@mui/icons-material'
 import BrandForm from '../components/BrandForm'
 import { Brand } from '../types'
+import { API_BASE } from '../config/api'
 
 export default function Brands() {
   const [brands, setBrands] = useState<Brand[]>([])
@@ -46,7 +47,7 @@ export default function Brands() {
     if (!window.confirm('Are you sure you want to delete this brand?')) return
 
     try {
-      const res = await fetch(`http://localhost:3000/brands/${id}`, {
+  const res = await fetch(`${API_BASE}/brands/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -66,7 +67,7 @@ export default function Brands() {
   const handleSubmit = async (brandData: Omit<Brand, 'id'>) => {
     try {
       if (formMode === 'add') {
-        const res = await fetch('http://localhost:3000/brands', {
+  const res = await fetch(`${API_BASE}/brands`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -81,7 +82,7 @@ export default function Brands() {
         setBrands([...brands, newBrand])
         showSnackbar('Brand added successfully', 'success')
       } else if (editBrand?.id) {
-        const res = await fetch(`http://localhost:3000/brands/${editBrand.id}`, {
+  const res = await fetch(`${API_BASE}/brands/${editBrand.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -112,7 +113,7 @@ export default function Brands() {
     const loadBrands = async () => {
       try {
         const controller = new AbortController()
-        const res = await fetch('http://localhost:3000/brands', {
+  const res = await fetch(`${API_BASE}/brands`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
